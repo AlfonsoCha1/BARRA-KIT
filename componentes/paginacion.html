@@ -1,0 +1,15 @@
+<!-- Paginación · Barra Kit · Alfonso Chavarín · MIT -->
+<nav class="paginas" aria-label="Páginas" data-total="5"></nav>
+
+<style>
+.paginas { display: flex; flex-wrap: wrap; gap: 6px; } .paginas button { min-width: 42px; padding: 9px 12px; border: 1px solid #cfd6df; border-radius: 8px; background: #fff; font: inherit; cursor: pointer; }
+.paginas [aria-current] { border-color: var(--acento, #1a63b8); background: var(--acento, #1a63b8); color: #fff; } .paginas button:disabled { opacity: .45; cursor: default; }
+</style>
+
+<script>
+document.querySelectorAll(".paginas").forEach((n) => {
+  const total = Number(n.dataset.total); let en = 1;
+  const pintar = () => { n.innerHTML = `<button data-p="${en - 1}" ${en === 1 ? "disabled" : ""}>Anterior</button>` + Array.from({ length: total }, (_, i) => `<button data-p="${i + 1}" ${en === i + 1 ? 'aria-current="page"' : ""}>${i + 1}</button>`).join("") + `<button data-p="${en + 1}" ${en === total ? "disabled" : ""}>Siguiente</button>`; };
+  n.addEventListener("click", (e) => { if (e.target.dataset.p) { en = Number(e.target.dataset.p); pintar(); n.querySelector("[aria-current]").focus(); } }); pintar();
+});
+</script>

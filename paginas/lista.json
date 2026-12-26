@@ -1,0 +1,22 @@
+[
+  {
+    "id": "formal",
+    "titulo": "Formal",
+    "texto": "Despachos, consultorios o empresas. Sobria y con los datos a la vista."
+  },
+  {
+    "id": "informal",
+    "titulo": "Informal",
+    "texto": "Cafeterías y negocios de barrio, con menú y precios."
+  },
+  {
+    "id": "divertida",
+    "titulo": "Divertida",
+    "texto": "Conciertos, fiestas y eventos. Letra enorme y color fuerte."
+  },
+  {
+    "id": "personal",
+    "titulo": "Personal",
+    "texto": "Portafolio o currículum. Se pone oscura si tu equipo está en modo oscuro."
+  }
+]

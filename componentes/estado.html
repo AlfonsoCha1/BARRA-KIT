@@ -1,0 +1,12 @@
+<!-- Etiqueta de estado · Barra Kit · Alfonso Chavarín · MIT -->
+<span class="estado bien">Conectado</span>
+<span class="estado ojo">Con avisos</span>
+<span class="estado mal">Sin conexión</span>
+
+<style>
+.estado { display: inline-flex; align-items: center; gap: 8px; margin: 4px; padding: 6px 12px; border-radius: 8px; font-size: 14px; font-weight: 600; }
+.estado::before { content: ""; width: 10px; height: 10px; background: currentColor; }
+.bien { background: #dcf3e4; color: #0f5f33; } .bien::before { border-radius: 50%; }
+.ojo { background: #fdeec8; color: #714a00; } .ojo::before { clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.mal { background: #fbdfdd; color: #8f1c15; }
+</style>

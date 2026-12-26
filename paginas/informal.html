@@ -1,0 +1,14 @@
+<!doctype html>
+<!-- Página informal · Barra Kit · Alfonso Chavarín · MIT -->
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>La Tacita</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#2f6f5e;color:#fff;font:18px/1.5 "Trebuchet MS",Verdana,sans-serif}
+.ancho{max-width:1040px;margin:auto;padding:0 24px}.arriba{display:grid;grid-template-columns:1fr 340px;gap:40px;align-items:center;padding-block:56px 70px}h1{margin:0;font-size:clamp(44px,8vw,84px);line-height:.95}
+.taza{position:relative;width:240px;height:190px;margin:50px auto 0;border-radius:14px 14px 100px 100px;background:#ffd66b}.taza::before{content:"";position:absolute;right:-62px;top:28px;width:90px;height:90px;border:22px solid #ffd66b;border-radius:50%;z-index:-1}.taza::after{content:"";position:absolute;inset:0 0 auto;height:34px;border-radius:14px;background:#5a2d17}.taza{z-index:0}
+.boton{display:inline-block;margin-top:8px;padding:14px 26px;border-radius:30px;background:#ffd66b;color:#1c3a32;font-weight:700;text-decoration:none}.boton:hover{background:#ffe39a}
+.menu{padding-block:52px 60px;background:#fff7e3;color:#33241b;border-radius:44px 44px 0 0}h2{margin:0 0 14px;font-size:34px}ul{margin:0;padding:0;list-style:none;columns:2;column-gap:56px}li{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:2px dotted #b99d7e;break-inside:avoid}
+footer{padding:26px 0;background:#33241b}@media(max-width:760px){.arriba{grid-template-columns:1fr}ul{columns:1}}
+</style></head><body>
+<main><section class="ancho arriba"><div><h1>Pásale, ya hay café</h1><p>Abrimos a las 8, el pan sale a las 9 y casi siempre se acaba a las 11.</p><a class="boton" href="#menu">Ver el menú</a></div><div class="taza" role="img" aria-label="Taza amarilla con café"></div></section>
+<section class="menu" id="menu"><div class="ancho"><h2>Qué hay hoy</h2><ul><li><span>Café de olla</span><b>$45</b></li><li><span>Capuchino</span><b>$58</b></li><li><span>Chocolate</span><b>$55</b></li><li><span>Concha</span><b>$22</b></li><li><span>Molletes</span><b>$75</b></li><li><span>Pan de elote</span><b>$48</b></li></ul></div></section></main>
+<footer><div class="ancho">Calle Ejemplo 12, a media cuadra del parque</div></footer></body></html>

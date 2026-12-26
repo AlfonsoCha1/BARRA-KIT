@@ -1,0 +1,14 @@
+<!-- Subir archivo · Barra Kit · Alfonso Chavarín · MIT -->
+<label class="subir"><input type="file" multiple><strong>Arrastra tus archivos</strong><span>o toca para elegirlos</span></label>
+
+<style>
+.subir { position: relative; display: grid; place-content: center; max-width: 480px; min-height: 140px; padding: 20px; border: 2px dashed #8b97a5; border-radius: 14px; background: #fff; text-align: center; white-space: pre-line; cursor: pointer; }
+.subir input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; } .subir span { color: #46515f; } .subir:hover, .subir:focus-within { border-color: var(--acento, #1a63b8); }
+</style>
+
+<script>
+document.querySelectorAll(".subir input").forEach((i) => i.addEventListener("change", () => {
+  const f = [...i.files], c = i.parentElement; c.querySelector("strong").textContent = f.length === 1 ? "1 archivo listo" : f.length + " archivos listos";
+  c.querySelector("span").textContent = f.map((x) => `${x.name} (${Math.ceil(x.size / 1024)} KB)`).join("\n");
+}));
+</script>

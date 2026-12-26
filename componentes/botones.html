@@ -1,0 +1,21 @@
+<!-- Botones · Barra Kit · Alfonso Chavarín · MIT -->
+<div class="botones">
+  <button class="b serio">Serio</button> <button class="b suave">Suave</button> <button class="b contorno">Contorno</button>
+  <button class="b pildora">Píldora</button> <button class="b relieve">Relieve</button> <button class="b neon">Neón</button>
+  <button class="b dibujado">Dibujado</button> <button class="b flecha">Con flecha</button> <button class="b peligro">Peligro</button>
+</div>
+
+<style>
+.botones { display: flex; flex-wrap: wrap; gap: 14px; }
+.b { padding: 11px 20px; border: 2px solid transparent; border-radius: 8px; background: none; color: #14202e; font: inherit; cursor: pointer; }
+.b:focus-visible { outline: 3px solid var(--acento, #1a63b8); outline-offset: 3px; }
+.serio { background: var(--acento, #1a63b8); color: #fff; } .serio:hover { filter: brightness(.88); }
+.suave { background: color-mix(in srgb, var(--acento, #1a63b8) 15%, #fff); } .suave:hover { background: color-mix(in srgb, var(--acento, #1a63b8) 26%, #fff); }
+.contorno { border-color: var(--acento, #1a63b8); } .contorno:hover { background: var(--acento, #1a63b8); color: #fff; }
+.pildora { border-radius: 30px; background: #14202e; color: #fff; } .pildora:hover { background: #2c4059; }
+.relieve { background: #ffc83d; box-shadow: 0 5px 0 #b98300; } .relieve:active { transform: translateY(5px); box-shadow: none; }
+.neon { border-color: #19f0c0; background: #0c1420; color: #19f0c0; } .neon:hover { box-shadow: 0 0 18px #19f0c0; }
+.dibujado { border-color: #14202e; border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px; background: #fff; } .dibujado:hover { background: #ffe9a8; }
+.flecha::after { content: " →"; display: inline-block; white-space: pre; transition: transform .15s; } .flecha { text-decoration: underline; } .flecha:hover::after { transform: translateX(5px); }
+.peligro { background: #b3261e; color: #fff; } .peligro:hover { background: #8f1c15; }
+</style>

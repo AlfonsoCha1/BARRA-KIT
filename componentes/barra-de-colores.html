@@ -1,0 +1,36 @@
+<!-- Barra de colores · Barra Kit · Alfonso Chavarín · MIT -->
+<label class="colores">
+  <span>Color de acento</span>
+  <input type="range" min="0" max="359" value="212">
+  <output></output>
+</label>
+<button type="button" class="colores-muestra">Así se ve un botón</button>
+
+<style>
+.colores { display: grid; grid-template-columns: 1fr auto; gap: 10px; max-width: 420px; }
+.colores input { grid-column: 1 / -1; width: 100%; height: 18px; margin: 0; border-radius: 9px; appearance: none; cursor: pointer;
+  background: linear-gradient(90deg, hsl(0 80% 50%), hsl(60 80% 45%), hsl(120 70% 40%), hsl(180 80% 40%), hsl(240 80% 60%), hsl(300 75% 50%), hsl(359 80% 50%)); }
+.colores input::-webkit-slider-thumb { appearance: none; width: 28px; height: 28px; border: 3px solid #fff; border-radius: 50%; background: var(--acento); box-shadow: 0 1px 5px rgb(0 0 0 / .4); }
+.colores input::-moz-range-thumb { width: 22px; height: 22px; border: 3px solid #fff; border-radius: 50%; background: var(--acento); }
+.colores output { font-variant-numeric: tabular-nums; }
+.colores-muestra { margin-top: 16px; padding: 10px 18px; border: 0; border-radius: 8px; background: var(--acento); color: #fff; font: inherit; }
+</style>
+
+<script>
+(() => {
+  const barra = document.querySelector(".colores input"), texto = document.querySelector(".colores output");
+  const rgb = (t, s, l) => [0, 8, 4].map((n) => { const k = (n + t / 30) % 12; return l - s * Math.min(l, 1 - l) * Math.max(-1, Math.min(k - 3, 9 - k, 1)); });
+  const luz = (c) => c.map((v) => (v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4)).reduce((a, v, i) => a + v * [.2126, .7152, .0722][i], 0);
+  const legible = (t) => { let l = .55; while (1.05 / (luz(rgb(t, .8, l)) + .05) < 4.5) l -= .01; return "#" + rgb(t, .8, l).map((v) => Math.round(v * 255).toString(16).padStart(2, "0")).join(""); };
+  const pintar = () => {
+    const color = legible(Number(barra.value));
+    document.documentElement.style.setProperty("--acento", color);
+    texto.textContent = color;
+    document.dispatchEvent(new CustomEvent("acento", { detail: color }));
+    try { localStorage.setItem("tono", barra.value); } catch (e) {}
+  };
+  try { barra.value = localStorage.getItem("tono") || barra.value; } catch (e) {}
+  barra.addEventListener("input", pintar);
+  pintar();
+})();
+</script>

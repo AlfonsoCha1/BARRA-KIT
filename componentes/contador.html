@@ -1,0 +1,15 @@
+<!-- Contador · Barra Kit · Alfonso Chavarín · MIT -->
+<div class="contador"><button type="button" data-n="-1" aria-label="Quitar uno">−</button><input type="number" value="1" min="1" max="9" aria-label="Cantidad"><button type="button" data-n="1" aria-label="Agregar uno">+</button></div>
+
+<style>
+.contador { display: inline-flex; border: 1px solid #b9c2cd; border-radius: 9px; background: #fff; overflow: hidden; } .contador button { width: 46px; height: 46px; border: 0; background: #e8ecf1; font-size: 22px; cursor: pointer; } .contador button:disabled { opacity: .4; }
+.contador input { width: 58px; border: 0; background: none; font: inherit; text-align: center; appearance: textfield; } .contador input::-webkit-inner-spin-button { appearance: none; }
+</style>
+
+<script>
+document.querySelectorAll(".contador").forEach((c) => {
+  const i = c.querySelector("input"), [menos, mas] = c.querySelectorAll("button");
+  const ver = () => { i.value = Math.min(i.max, Math.max(i.min, Number(i.value) || i.min)); menos.disabled = +i.value <= +i.min; mas.disabled = +i.value >= +i.max; };
+  c.addEventListener("click", (e) => { if (e.target.dataset.n) { i.value = +i.value + +e.target.dataset.n; ver(); } }); i.addEventListener("change", ver); ver();
+});
+</script>

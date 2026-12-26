@@ -1,0 +1,14 @@
+<!-- Calificación · Barra Kit · Alfonso Chavarín · MIT -->
+<fieldset class="estrellas"><legend>¿Qué te pareció?</legend>
+  <input type="radio" name="nota" id="n5" value="5"><label for="n5" title="5">★</label>
+  <input type="radio" name="nota" id="n4" value="4" checked><label for="n4" title="4">★</label>
+  <input type="radio" name="nota" id="n3" value="3"><label for="n3" title="3">★</label>
+  <input type="radio" name="nota" id="n2" value="2"><label for="n2" title="2">★</label>
+  <input type="radio" name="nota" id="n1" value="1"><label for="n1" title="1">★</label>
+</fieldset>
+
+<style>
+.estrellas { display: inline-flex; flex-direction: row-reverse; margin: 0; padding: 0; border: 0; } .estrellas legend { padding: 0; }
+.estrellas input { position: absolute; opacity: 0; } .estrellas label { padding: 0 3px; color: #c3cbd5; font-size: 36px; line-height: 1.2; cursor: pointer; }
+.estrellas input:checked ~ label, .estrellas label:hover, .estrellas label:hover ~ label { color: #d98e04; } .estrellas input:focus-visible + label { outline: 3px solid var(--acento, #1a63b8); border-radius: 6px; }
+</style>

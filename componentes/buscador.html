@@ -1,0 +1,24 @@
+<!-- Buscador · Barra Kit · Alfonso Chavarín · MIT -->
+<div class="buscador">
+  <input type="search" placeholder="Buscar ciudad" aria-label="Buscar ciudad">
+  <ul><li>Cuernavaca</li><li>Mérida</li><li>Querétaro</li><li>Puebla</li></ul>
+  <p hidden>No hay resultados. Prueba con otra palabra.</p>
+</div>
+
+<style>
+.buscador { max-width: 420px; }
+.buscador input { width: 100%; padding: 12px 14px; border: 1px solid #b9c2cd; border-radius: 9px; font: inherit; }
+.buscador input:focus { outline: 3px solid var(--acento, #1a63b8); outline-offset: 1px; }
+.buscador ul { list-style: none; margin: 8px 0 0; padding: 0; } .buscador li { padding: 10px 14px; border-bottom: 1px solid #e3e8ee; }
+</style>
+
+<script>
+document.querySelectorAll(".buscador").forEach((b) => {
+  const limpio = (t) => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  b.querySelector("input").addEventListener("input", (e) => {
+    let hay = false;
+    b.querySelectorAll("li").forEach((li) => { const si = limpio(li.textContent).includes(limpio(e.target.value.trim())); li.hidden = !si; hay = hay || si; });
+    b.querySelector("p").hidden = hay;
+  });
+});
+</script>

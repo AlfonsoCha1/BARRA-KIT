@@ -1,0 +1,24 @@
+<!-- Campo con ayuda · Barra Kit · Alfonso Chavarín · MIT -->
+<form class="campo" novalidate>
+  <label for="correo">Correo</label>
+  <input id="correo" type="email" required aria-describedby="correo-ayuda">
+  <small id="correo-ayuda">Lo usamos solo para avisarte.</small>
+  <button>Guardar</button>
+</form>
+
+<style>
+.campo { display: grid; gap: 6px; max-width: 420px; }
+.campo label { font-weight: 600; }
+.campo input { padding: 12px 14px; border: 1px solid #b9c2cd; border-radius: 9px; font: inherit; }
+.campo input[aria-invalid="true"] { border-color: #b3261e; } .campo input[aria-invalid="true"] + small { color: #b3261e; }
+.campo small { color: #5c6877; font-size: 14px; }
+.campo button { justify-self: start; margin-top: 8px; padding: 10px 18px; border: 0; border-radius: 8px; background: var(--acento, #1a63b8); color: #fff; font: inherit; cursor: pointer; }
+</style>
+
+<script>
+document.querySelectorAll(".campo").forEach((f) => {
+  const i = f.querySelector("input"), s = f.querySelector("small"), ayuda = s.textContent;
+  f.addEventListener("submit", (e) => { e.preventDefault(); const mal = !i.checkValidity(); i.setAttribute("aria-invalid", mal); s.textContent = mal ? "Escribe un correo completo, como nombre@ejemplo.com." : "Guardado."; if (mal) i.focus(); });
+  i.addEventListener("input", () => { i.removeAttribute("aria-invalid"); s.textContent = ayuda; });
+});
+</script>

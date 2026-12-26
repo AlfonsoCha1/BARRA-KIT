@@ -1,0 +1,164 @@
+[
+  {
+    "id": "barra-de-vistas",
+    "titulo": "Barra de vistas",
+    "grupo": "Barras",
+    "texto": "Cambia la misma lista entre cuadrícula, lista y tabla. Recuerda la última que usaste."
+  },
+  {
+    "id": "barra-de-colores",
+    "titulo": "Barra de colores",
+    "grupo": "Barras",
+    "texto": "El usuario arrastra y toda la página toma ese color. Oscurece el tono solo lo necesario para que el texto blanco se lea."
+  },
+  {
+    "id": "barra-lateral",
+    "titulo": "Barra lateral",
+    "grupo": "Barras",
+    "texto": "Menú que se encoge. Encogido, cada opción conserva su nombre para lectores de pantalla."
+  },
+  {
+    "id": "barra-inferior",
+    "titulo": "Barra inferior",
+    "grupo": "Barras",
+    "texto": "Navegación para celular, con contador."
+  },
+  {
+    "id": "barra-de-progreso",
+    "titulo": "Barra de progreso",
+    "grupo": "Barras",
+    "texto": "Avance de una tarea, con el porcentaje en texto."
+  },
+  {
+    "id": "pestanas",
+    "titulo": "Pestañas",
+    "grupo": "Navegación",
+    "texto": "Se manejan con clic o con las flechas del teclado."
+  },
+  {
+    "id": "buscador",
+    "titulo": "Buscador",
+    "grupo": "Formularios",
+    "texto": "Filtra una lista sin importar acentos ni mayúsculas."
+  },
+  {
+    "id": "interruptor",
+    "titulo": "Interruptor",
+    "grupo": "Formularios",
+    "texto": "Encendido y apagado, sin JavaScript."
+  },
+  {
+    "id": "campo",
+    "titulo": "Campo con ayuda",
+    "grupo": "Formularios",
+    "texto": "Etiqueta, pista y error que dice cómo corregirlo."
+  },
+  {
+    "id": "aviso-flotante",
+    "titulo": "Aviso flotante",
+    "grupo": "Mensajes",
+    "texto": "Confirma algo y se va solo. Lo anuncia el lector de pantalla."
+  },
+  {
+    "id": "ventana",
+    "titulo": "Ventana de confirmación",
+    "grupo": "Mensajes",
+    "texto": "Usa el elemento dialog: Escape la cierra y el foco se queda adentro."
+  },
+  {
+    "id": "estado",
+    "titulo": "Etiqueta de estado",
+    "grupo": "Datos",
+    "texto": "Color, forma y texto: se entiende aunque no distingas colores."
+  },
+  {
+    "id": "medidor",
+    "titulo": "Medidor de capacidad",
+    "grupo": "Datos",
+    "texto": "Cambia de color al acercarse al límite. Sirve para disco o memoria."
+  },
+  {
+    "id": "linea-de-tiempo",
+    "titulo": "Línea de tiempo",
+    "grupo": "Datos",
+    "texto": "Lo que pasó y a qué hora."
+  },
+  {
+    "id": "tabla-ordenable",
+    "titulo": "Tabla ordenable",
+    "grupo": "Datos",
+    "texto": "Toca un encabezado para ordenar. Entiende números y texto."
+  },
+  {
+    "id": "botones",
+    "titulo": "Botones",
+    "grupo": "Botones",
+    "texto": "Nueve estilos: serio, suave, contorno, píldora, relieve, neón, dibujado, con flecha y peligro."
+  },
+  {
+    "id": "boton-cargando",
+    "titulo": "Botón que carga",
+    "grupo": "Botones",
+    "texto": "Evita doble clic mientras trabaja y avisa cuando termina."
+  },
+  {
+    "id": "paletas",
+    "titulo": "Paletas de color",
+    "grupo": "Colores",
+    "texto": "Ocho combinaciones. Toca un color para copiar su código."
+  },
+  {
+    "id": "tarjeta",
+    "titulo": "Tarjeta",
+    "grupo": "Contenido",
+    "texto": "Foto o color, título, texto y una acción."
+  },
+  {
+    "id": "acordeon",
+    "titulo": "Acordeón",
+    "grupo": "Contenido",
+    "texto": "Preguntas que se abren. Solo HTML: no necesita JavaScript."
+  },
+  {
+    "id": "carrusel",
+    "titulo": "Carrusel",
+    "grupo": "Contenido",
+    "texto": "Se desliza con el dedo o con los botones."
+  },
+  {
+    "id": "pasos",
+    "titulo": "Pasos",
+    "grupo": "Navegación",
+    "texto": "Muestra en qué parte va el usuario."
+  },
+  {
+    "id": "menu-desplegable",
+    "titulo": "Menú desplegable",
+    "grupo": "Navegación",
+    "texto": "Se cierra al elegir, al tocar afuera o con Escape."
+  },
+  {
+    "id": "paginacion",
+    "titulo": "Paginación",
+    "grupo": "Navegación",
+    "texto": "Cambia de página y bloquea los extremos."
+  },
+  {
+    "id": "estrellas",
+    "titulo": "Calificación",
+    "grupo": "Formularios",
+    "texto": "De una a cinco estrellas, también con teclado."
+  },
+  {
+    "id": "contador",
+    "titulo": "Contador",
+    "grupo": "Formularios",
+    "texto": "Más y menos, con mínimo y máximo."
+  },
+  {
+    "id": "subir-archivo",
+    "titulo": "Subir archivo",
+    "grupo": "Formularios",
+    "texto": "Arrastra o elige. Muestra nombre y tamaño antes de enviar."
+  }
+]

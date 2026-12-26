@@ -1,0 +1,15 @@
+<!-- Carrusel · Barra Kit · Alfonso Chavarín · MIT -->
+<div class="carrusel">
+  <ul tabindex="0" aria-label="Destinos"><li style="background:#0a5e7a">Oaxaca</li><li style="background:#7a1f2b">Guanajuato</li><li style="background:#40704f">Chiapas</li><li style="background:#4a2bd6">Yucatán</li></ul>
+  <button type="button" data-ir="-1">Anterior</button> <button type="button" data-ir="1">Siguiente</button>
+</div>
+
+<style>
+.carrusel ul { display: flex; gap: 12px; margin: 0 0 12px; padding: 0; list-style: none; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.carrusel li { flex: 0 0 min(240px, 80%); height: 150px; display: grid; place-items: end start; padding: 16px; border-radius: 14px; color: #fff; font-size: 22px; font-weight: 700; scroll-snap-align: start; }
+.carrusel button { padding: 8px 14px; border: 1px solid #b9c2cd; border-radius: 8px; background: #fff; font: inherit; cursor: pointer; }
+</style>
+
+<script>
+document.querySelectorAll(".carrusel").forEach((c) => c.addEventListener("click", (e) => { const d = e.target.dataset.ir, l = c.querySelector("ul"); if (d) l.scrollBy({ left: d * (l.firstElementChild.offsetWidth + 12), behavior: "smooth" }); }));
+</script>

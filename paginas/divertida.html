@@ -1,0 +1,13 @@
+<!doctype html>
+<!-- Página divertida · Barra Kit · Alfonso Chavarín · MIT -->
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ruido Festival</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#ff5a36;color:#180a2e;font:700 18px/1.4 "Arial Black",Impact,system-ui,sans-serif;overflow-x:hidden}
+.cartel{position:relative;min-height:92vh;padding:28px;display:grid;align-content:space-between;gap:30px;overflow:hidden}.cartel::before,.cartel::after{content:"";position:absolute;z-index:-1}.cartel{z-index:0}
+.cartel::before{right:-12vw;top:-8vw;width:58vw;height:58vw;border-radius:50%;background:repeating-radial-gradient(circle,#ffe14a 0 3vw,#ff5a36 3vw 6vw);animation:girar 14s ease-in-out infinite alternate}.cartel::after{left:-6vw;bottom:-10vw;width:40vw;height:40vw;background:#3b1cff;transform:rotate(18deg)}
+@keyframes girar{to{transform:scale(1.18)}}h1{margin:0;font-size:clamp(76px,22vw,300px);line-height:.8;letter-spacing:-.06em}h1 span{display:block}h1 span:nth-child(2){margin-left:12vw;color:#fff}
+.dato{display:flex;flex-wrap:wrap;gap:14px;justify-content:flex-end}.dato b,.dato a{padding:12px 20px;background:#180a2e;color:#fff;font-size:clamp(16px,2.4vw,26px);text-decoration:none}.dato a{background:#ffe14a;color:#180a2e;transform:rotate(-3deg)}.dato a:hover{transform:rotate(2deg) scale(1.05)}
+.bandas{margin:0;padding:34px 28px;background:#180a2e;color:#ffe14a;list-style:none;font-size:clamp(26px,6vw,70px);line-height:1.1}.bandas li:nth-child(even){color:#ff8ad1;text-align:right}@media(prefers-reduced-motion:reduce){.cartel::before{animation:none}}
+</style></head><body>
+<main><section class="cartel"><h1><span>RUI</span><span>DO</span></h1><div class="dato"><b>14 de marzo</b><b>Foro Ejemplo</b><a href="#bandas">Quién toca</a></div></section>
+<ul class="bandas" id="bandas"><li>Los Focos</li><li>Marea Baja</li><li>Tío Eléctrico</li><li>Las Vecinas</li></ul></main></body></html>

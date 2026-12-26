@@ -1,0 +1,26 @@
+<!-- Pestañas · Barra Kit · Alfonso Chavarín · MIT -->
+<div class="pestanas">
+  <div role="tablist" aria-label="Detalle">
+    <button role="tab" id="p1" aria-controls="c1" aria-selected="true">Resumen</button>
+    <button role="tab" id="p2" aria-controls="c2" aria-selected="false" tabindex="-1">Historial</button>
+    <button role="tab" id="p3" aria-controls="c3" aria-selected="false" tabindex="-1">Notas</button>
+  </div>
+  <div role="tabpanel" id="c1" aria-labelledby="p1">Lo más importante, de un vistazo.</div>
+  <div role="tabpanel" id="c2" aria-labelledby="p2" hidden>Lo que ha pasado, en orden.</div>
+  <div role="tabpanel" id="c3" aria-labelledby="p3" hidden>Lo que no quieres olvidar.</div>
+</div>
+
+<style>
+.pestanas [role="tablist"] { display: flex; border-bottom: 1px solid #d5dbe3; overflow-x: auto; }
+.pestanas [role="tab"] { padding: 12px 16px; border: 0; border-bottom: 3px solid transparent; background: none; color: #5c6877; font: inherit; cursor: pointer; }
+.pestanas [aria-selected="true"] { border-color: var(--acento, #1a63b8); color: #14202e; }
+.pestanas [role="tabpanel"] { padding: 16px 4px; }
+</style>
+
+<script>
+document.querySelectorAll(".pestanas").forEach((caja) => {
+  const ps = [...caja.querySelectorAll("[role=tab]")];
+  const abrir = (p) => { ps.forEach((x) => { const si = x === p; x.setAttribute("aria-selected", si); x.tabIndex = si ? 0 : -1; caja.querySelector("#" + x.getAttribute("aria-controls")).hidden = !si; }); p.focus(); };
+  ps.forEach((p, i) => { p.addEventListener("click", () => abrir(p)); p.addEventListener("keydown", (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) abrir(ps[(i + d + ps.length) % ps.length]); }); });
+});
+</script>

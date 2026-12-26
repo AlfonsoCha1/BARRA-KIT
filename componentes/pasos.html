@@ -1,0 +1,11 @@
+<!-- Pasos · Barra Kit · Alfonso Chavarín · MIT -->
+<ol class="pasos"><li class="listo">Datos</li><li aria-current="step">Pago</li><li>Confirmar</li></ol>
+
+<style>
+.pasos { display: flex; max-width: 520px; margin: 0; padding: 0; list-style: none; counter-reset: p; }
+.pasos li { position: relative; flex: 1; padding-top: 42px; color: #5c6877; text-align: center; counter-increment: p; }
+.pasos li::before { content: counter(p); position: absolute; z-index: 1; top: 0; left: calc(50% - 16px); width: 32px; height: 32px; border-radius: 50%; background: #dde3ea; color: #14202e; line-height: 32px; }
+.pasos li + li::after { content: ""; position: absolute; top: 15px; right: 50%; width: 100%; height: 3px; background: #dde3ea; }
+.pasos .listo::before { content: "✓"; } .pasos .listo::before, .pasos [aria-current]::before { background: var(--acento, #1a63b8); color: #fff; }
+.pasos [aria-current] { color: #14202e; font-weight: 600; } .pasos .listo + li::after { background: var(--acento, #1a63b8); }
+</style>

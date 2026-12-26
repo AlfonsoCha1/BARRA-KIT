@@ -1,0 +1,15 @@
+<!-- Línea de tiempo · Barra Kit · Alfonso Chavarín · MIT -->
+<ol class="tiempo">
+  <li><time datetime="09:10">09:10</time><div><strong>Empezó a subir</strong><p>1,200 registros pendientes.</p></div></li>
+  <li><time datetime="11:20">11:20</time><div><strong>Punto más alto</strong><p>12,400 registros.</p></div></li>
+  <li><time datetime="13:05">13:05</time><div><strong>Volvió a cero</strong><p>Tardó 1 h 45 min en bajar.</p></div></li>
+</ol>
+
+<style>
+.tiempo { list-style: none; margin: 0; padding: 0; }
+.tiempo li { display: grid; grid-template-columns: 52px 1fr; gap: 26px; }
+.tiempo time { color: #5c6877; font-variant-numeric: tabular-nums; }
+.tiempo div { position: relative; padding: 0 0 22px 20px; border-left: 2px solid #d5dbe3; } .tiempo li:last-child div { border-color: transparent; }
+.tiempo div::before { content: ""; position: absolute; left: -8px; top: 4px; width: 14px; height: 14px; border-radius: 50%; background: var(--acento, #1a63b8); }
+.tiempo p { margin: 4px 0 0; color: #46515f; }
+</style>

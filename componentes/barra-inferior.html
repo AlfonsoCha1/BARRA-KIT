@@ -1,0 +1,22 @@
+<!-- Barra inferior · Barra Kit · Alfonso Chavarín · MIT -->
+<nav class="inferior" aria-label="Navegación">
+  <a href="#" aria-current="page">Inicio</a>
+  <a href="#">Buscar</a>
+  <a href="#">Avisos <em>3</em></a>
+  <a href="#">Perfil</a>
+</nav>
+
+<style>
+/* En tu app agrega: position: fixed; inset: auto 0 0; */
+.inferior { display: flex; max-width: 420px; padding-bottom: env(safe-area-inset-bottom); border: 1px solid #d5dbe3; border-radius: 12px; background: #fff; }
+.inferior a { flex: 1; padding: 16px 4px; border-top: 3px solid transparent; color: #5c6877; font-size: 14px; text-align: center; text-decoration: none; }
+.inferior a[aria-current] { border-color: var(--acento, #1a63b8); color: #14202e; font-weight: 600; }
+.inferior em { padding: 1px 6px; border-radius: 9px; background: #c0293b; color: #fff; font-size: 12px; font-style: normal; }
+</style>
+
+<script>
+document.querySelectorAll(".inferior").forEach((n) => n.addEventListener("click", (e) => {
+  const a = e.target.closest("a"); if (!a) return; e.preventDefault();
+  n.querySelector("[aria-current]")?.removeAttribute("aria-current"); a.setAttribute("aria-current", "page");
+}));
+</script>

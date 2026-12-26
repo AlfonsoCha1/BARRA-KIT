@@ -1,0 +1,25 @@
+<!-- Ventana de confirmación · Barra Kit · Alfonso Chavarín · MIT -->
+<button type="button" class="ventana-abrir">Borrar archivo</button>
+<dialog class="ventana" aria-labelledby="ventana-t">
+  <form method="dialog">
+    <h2 id="ventana-t">¿Borrar este archivo?</h2>
+    <p>No se puede recuperar después.</p>
+    <button value="no" autofocus>Conservar</button>
+    <button value="si" class="peligro">Borrar</button>
+  </form>
+</dialog>
+
+<style>
+.ventana-abrir, .ventana button { padding: 10px 18px; border: 1px solid #b9c2cd; border-radius: 8px; background: #fff; color: #14202e; font: inherit; cursor: pointer; }
+.ventana { max-width: min(380px, calc(100vw - 32px)); padding: 24px; border: 0; border-radius: 14px; }
+.ventana::backdrop { background: rgb(20 32 46 / .55); }
+.ventana h2 { margin: 0; font-size: 20px; } .ventana .peligro { border-color: #b3261e; background: #b3261e; color: #fff; }
+</style>
+
+<script>
+(() => {
+  const v = document.querySelector(".ventana"), b = document.querySelector(".ventana-abrir");
+  b.addEventListener("click", () => { v.returnValue = "no"; v.showModal(); });
+  v.addEventListener("close", () => { b.textContent = v.returnValue === "si" ? "Archivo borrado" : "Borrar archivo"; });
+})();
+</script>

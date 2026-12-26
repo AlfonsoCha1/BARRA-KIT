@@ -1,0 +1,21 @@
+<!-- Tabla ordenable · Barra Kit · Alfonso Chavarín · MIT -->
+<div class="tabla"><table>
+  <thead><tr><th><button type="button">Equipo</button></th><th><button type="button">Pendientes</button></th></tr></thead>
+  <tbody><tr><td>Norte</td><td>320</td></tr><tr><td>Centro</td><td>4100</td></tr><tr><td>Sur</td><td>85</td></tr></tbody>
+</table></div>
+
+<style>
+.tabla { max-width: 480px; overflow-x: auto; } .tabla table { width: 100%; border-collapse: collapse; }
+.tabla th, .tabla td { padding: 12px; border-bottom: 1px solid #d5dbe3; text-align: left; } .tabla td + td { font-variant-numeric: tabular-nums; }
+.tabla th button { padding: 0; border: 0; background: none; font: inherit; font-weight: 600; cursor: pointer; }
+.tabla [aria-sort="ascending"] button::after { content: " ↑"; } .tabla [aria-sort="descending"] button::after { content: " ↓"; }
+</style>
+
+<script>
+document.querySelectorAll(".tabla th").forEach((th) => th.addEventListener("click", () => {
+  const t = th.closest("table"), i = th.cellIndex, sube = th.getAttribute("aria-sort") !== "ascending";
+  t.querySelectorAll("th").forEach((x) => x.removeAttribute("aria-sort")); th.setAttribute("aria-sort", sube ? "ascending" : "descending");
+  const v = (f) => f.cells[i].textContent.trim();
+  t.tBodies[0].append(...[...t.tBodies[0].rows].sort((a, b) => v(a).localeCompare(v(b), "es", { numeric: true }) * (sube ? 1 : -1)));
+}));
+</script>

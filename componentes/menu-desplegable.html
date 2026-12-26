@@ -1,0 +1,21 @@
+<!-- Menú desplegable · Barra Kit · Alfonso Chavarín · MIT -->
+<div class="menu">
+  <button type="button" aria-expanded="false" aria-controls="menu-1">Mi cuenta</button>
+  <ul id="menu-1" hidden><li><a href="#">Ver perfil</a></li><li><a href="#">Ajustes</a></li><li><a href="#">Cerrar sesión</a></li></ul>
+</div>
+
+<style>
+.menu { position: relative; display: inline-block; min-height: 190px; } /* quita min-height en tu página */
+.menu button { padding: 10px 16px; border: 1px solid #b9c2cd; border-radius: 8px; background: #fff; font: inherit; cursor: pointer; } .menu button::after { content: " ▾"; }
+.menu ul { position: absolute; top: 50px; left: 0; min-width: 180px; margin: 0; padding: 6px; border-radius: 10px; background: #fff; box-shadow: 0 6px 24px rgb(20 32 46 / .22); list-style: none; }
+.menu a { display: block; padding: 10px 12px; border-radius: 6px; color: inherit; text-decoration: none; } .menu a:hover, .menu a:focus { background: #e8ecf1; }
+</style>
+
+<script>
+document.querySelectorAll(".menu").forEach((m) => {
+  const b = m.querySelector("button"), u = m.querySelector("ul"), abrir = (si) => { u.hidden = !si; b.setAttribute("aria-expanded", si); };
+  b.addEventListener("click", () => abrir(u.hidden)); u.addEventListener("click", () => abrir(false));
+  document.addEventListener("click", (e) => { if (!m.contains(e.target)) abrir(false); });
+  m.addEventListener("keydown", (e) => { if (e.key === "Escape") { abrir(false); b.focus(); } });
+});
+</script>

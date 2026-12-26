@@ -1,0 +1,13 @@
+<!-- Interruptor · Barra Kit · Alfonso Chavarín · MIT -->
+<label class="interruptor">
+  <input type="checkbox" role="switch" checked>
+  <span>Recibir avisos</span>
+</label>
+
+<style>
+.interruptor { display: inline-flex; align-items: center; gap: 12px; cursor: pointer; }
+.interruptor input { appearance: none; width: 50px; height: 28px; margin: 0; padding: 3px; border-radius: 14px; background: #7b8795; cursor: pointer; transition: background .15s; }
+.interruptor input::before { content: ""; display: block; width: 22px; height: 22px; border-radius: 50%; background: #fff; transition: transform .15s; }
+.interruptor input:checked { background: var(--acento, #1a63b8); } .interruptor input:checked::before { transform: translateX(22px); }
+.interruptor input:focus-visible { outline: 3px solid var(--acento, #1a63b8); outline-offset: 2px; }
+</style>

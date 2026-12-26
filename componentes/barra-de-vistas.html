@@ -1,0 +1,39 @@
+<!-- Barra de vistas · Barra Kit · Alfonso Chavarín · MIT -->
+<div class="vistas" data-vista="cuadricula">
+  <div class="vistas-barra" role="group" aria-label="Cambiar vista">
+    <button type="button" data-ver="cuadricula" aria-pressed="true">Cuadrícula</button>
+    <button type="button" data-ver="lista" aria-pressed="false">Lista</button>
+    <button type="button" data-ver="tabla" aria-pressed="false">Tabla</button>
+  </div>
+  <ul class="vistas-datos">
+    <li><strong>Servidor norte</strong><span>Activo</span><small>Hace 2 min</small></li>
+    <li><strong>Servidor sur</strong><span>En pausa</span><small>Hace 1 h</small></li>
+    <li><strong>Servidor centro</strong><span>Activo</span><small>Hace 5 min</small></li>
+  </ul>
+</div>
+
+<style>
+.vistas-barra { display: inline-flex; gap: 4px; padding: 4px; border-radius: 10px; background: #e8ecf1; }
+.vistas-barra button { padding: 8px 14px; border: 0; border-radius: 7px; background: none; color: #46515f; font: inherit; cursor: pointer; }
+.vistas-barra button[aria-pressed="true"] { background: #fff; color: #14202e; box-shadow: 0 1px 3px rgb(20 32 46 / .18); }
+.vistas-datos { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 10px; }
+.vistas-datos li { display: grid; gap: 4px; padding: 14px; border: 1px solid #d5dbe3; border-radius: 10px; background: #fff; }
+.vistas-datos small { color: #5c6877; }
+.vistas[data-vista="cuadricula"] .vistas-datos { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.vistas[data-vista="lista"] li { grid-template-columns: 1fr auto; }
+.vistas[data-vista="lista"] small { grid-column: 1 / -1; }
+.vistas[data-vista="tabla"] .vistas-datos { gap: 0; }
+.vistas[data-vista="tabla"] li { grid-template-columns: 2fr 1fr 1fr; border-width: 0 0 1px; border-radius: 0; }
+</style>
+
+<script>
+document.querySelectorAll(".vistas").forEach((caja) => {
+  const poner = (v) => {
+    caja.dataset.vista = v;
+    caja.querySelectorAll("[data-ver]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.ver === v));
+    try { localStorage.setItem("vista", v); } catch (e) {}
+  };
+  caja.addEventListener("click", (e) => { const b = e.target.closest("[data-ver]"); if (b) poner(b.dataset.ver); });
+  try { const v = localStorage.getItem("vista"); if (v) poner(v); } catch (e) {}
+});
+</script>

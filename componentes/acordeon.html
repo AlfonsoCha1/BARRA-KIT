@@ -1,0 +1,12 @@
+<!-- Acordeón · Barra Kit · Alfonso Chavarín · MIT -->
+<div class="acordeon">
+  <details name="dudas" open><summary>¿Hacen envíos?</summary><p>Sí, a todo México.</p></details>
+  <details name="dudas"><summary>¿Cuánto tarda?</summary><p>De dos a cinco días.</p></details>
+  <details name="dudas"><summary>¿Puedo cambiarlo?</summary><p>Tienes 15 días para hacerlo.</p></details>
+</div>
+
+<style>
+.acordeon { max-width: 520px; } .acordeon details { border-bottom: 1px solid #cfd6df; }
+.acordeon summary { display: flex; justify-content: space-between; padding: 14px 2px; font-weight: 600; cursor: pointer; list-style: none; } .acordeon summary::-webkit-details-marker { display: none; }
+.acordeon summary::after { content: "+"; font-size: 22px; line-height: 1; } .acordeon [open] summary::after { content: "–"; } .acordeon p { margin: 0 0 16px; color: #46515f; }
+</style>

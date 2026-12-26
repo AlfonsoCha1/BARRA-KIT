@@ -1,0 +1,16 @@
+<!-- Botón que carga · Barra Kit · Alfonso Chavarín · MIT -->
+<button type="button" class="cargando"><span>Enviar</span></button>
+
+<style>
+.cargando { min-width: 130px; padding: 12px 20px; border: 0; border-radius: 8px; background: var(--acento, #1a63b8); color: #fff; font: inherit; cursor: pointer; }
+.cargando[aria-busy="true"]::before { content: ""; display: inline-block; width: 14px; height: 14px; margin-right: 8px; border: 2px solid #fff; border-right-color: transparent; border-radius: 50%; vertical-align: -2px; animation: girar .8s linear infinite; }
+@keyframes girar { to { transform: rotate(1turn); } }
+</style>
+
+<script>
+document.querySelectorAll(".cargando").forEach((b) => b.addEventListener("click", async () => {
+  const t = b.querySelector("span"); b.disabled = true; b.setAttribute("aria-busy", "true"); t.textContent = "Enviando";
+  await new Promise((r) => setTimeout(r, 1500));            // cambia esto por tu fetch()
+  b.disabled = false; b.removeAttribute("aria-busy"); t.textContent = "Enviado";
+}));
+</script>

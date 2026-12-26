@@ -1,0 +1,22 @@
+<!-- Paletas de color · Barra Kit · Alfonso Chavarín · MIT -->
+<div class="paletas"></div>
+<p class="paletas-aviso" role="status">Toca un color para copiarlo.</p>
+
+<style>
+.paletas { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 18px; }
+.paletas h3 { margin: 0 0 6px; font-size: 15px; } .paletas div { display: flex; }
+.paletas button { flex: 1; height: 58px; border: 0; cursor: pointer; } .paletas button:first-child { border-radius: 9px 0 0 9px; } .paletas button:last-child { border-radius: 0 9px 9px 0; }
+.paletas button:focus-visible { outline: 3px solid #14202e; outline-offset: 2px; position: relative; }
+</style>
+
+<script>
+(() => {
+  const P = { "Oficina": ["#12263a", "#2f5d8a", "#9db8cf", "#f2f5f7", "#d98e04"], "Clínica": ["#0b3c49", "#16808d", "#8fd3cf", "#eef8f7", "#e4572e"], "Mercado": ["#7a1f2b", "#d9412b", "#f6a821", "#3c7d3f", "#fff3d6"], "Bosque": ["#1d3124", "#40704f", "#9fbf8f", "#e7eddc", "#c4632d"],
+    "Noche neón": ["#0c1020", "#4a2bd6", "#f02fa0", "#19f0c0", "#f4f1ff"], "Playa": ["#0a5e7a", "#29a9c5", "#ffd97a", "#ff8a5b", "#fffaf0"], "Talavera": ["#0f2f7f", "#2d63d2", "#f3b61f", "#ffffff", "#b5432a"], "Dulcería": ["#5b1a6e", "#e83e8c", "#ff9f1c", "#2ec4b6", "#fff0f6"] };
+  const caja = document.querySelector(".paletas"), aviso = document.querySelector(".paletas-aviso");
+  for (const [nombre, colores] of Object.entries(P)) {
+    const s = document.createElement("section"); s.innerHTML = `<h3>${nombre}</h3><div>${colores.map((c) => `<button type="button" style="background:${c}" aria-label="Copiar ${c}" title="${c}"></button>`).join("")}</div>`; caja.append(s);
+  }
+  caja.addEventListener("click", async (e) => { const c = e.target.title; if (!c) return; try { await navigator.clipboard.writeText(c); aviso.textContent = "Copiado: " + c; } catch (x) { aviso.textContent = "Código: " + c; } });
+})();
+</script>

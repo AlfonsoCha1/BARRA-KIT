@@ -1,0 +1,17 @@
+<!-- Medidor de capacidad · Barra Kit · Alfonso Chavarín · MIT -->
+<div class="medidor" data-usado="372" data-total="474"></div>
+<div class="medidor" data-usado="29" data-total="32"></div>
+
+<style>
+.medidor { max-width: 420px; margin-bottom: 18px; } .medidor p { display: flex; justify-content: space-between; margin: 0 0 6px; }
+.medidor div { height: 12px; border-radius: 6px; background: #dde3ea; overflow: hidden; } .medidor i { display: block; height: 100%; background: #1c7a45; }
+.medidor.medio i { background: #b87900; } .medidor.alto i { background: #b3261e; }
+</style>
+
+<script>
+document.querySelectorAll(".medidor").forEach((m) => {
+  const u = Number(m.dataset.usado), t = Number(m.dataset.total), p = Math.round(u / t * 100);
+  m.classList.add(p >= 90 ? "alto" : p >= 75 ? "medio" : "bajo");
+  m.innerHTML = `<p><span>${u} de ${t} GB</span><strong>${p} %</strong></p><div role="meter" aria-label="Capacidad usada" aria-valuenow="${p}" aria-valuemin="0" aria-valuemax="100"><i style="width:${p}%"></i></div>`;
+});
+</script>

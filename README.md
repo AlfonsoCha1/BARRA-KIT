@@ -4,7 +4,7 @@ Barras, botones, colores y páginas completas en HTML, CSS y JavaScript, sin dep
 
 ## Cómo usarlo
 
-1. Abre la [galería](https://alfonsocha1.github.io/BARRA-KIT/) o el archivo `index.html`.
+1. Abre la [galería](https://barra-kit.vercel.app/) o el archivo `index.html`.
 2. Toca **Ver código** y luego **Copiar**.
 3. Pégalo en tu página. Para cambiar el color, define `--acento`:
 
